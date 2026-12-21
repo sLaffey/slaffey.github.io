@@ -1,0 +1,87 @@
+[
+  {
+    "path": "ctf",
+    "name": "CTF 笔记",
+    "description": "此页存放 CTF 相关内容。"
+  },
+  {
+    "path": "diaries",
+    "name": "游记"
+  },
+  {
+    "path": "notes",
+    "name": "算法笔记",
+    "description": "此页面用于存放算法学习笔记。"
+  },
+  {
+    "path": "notes/legacy",
+    "name": "Legacy",
+    "description": "此处是一些旧博客的旧文章。"
+  },
+  {
+    "path": "tutorial",
+    "name": "题解",
+    "description": "该页面作为解题笔记（题解）存放区域。"
+  },
+  {
+    "path": "tutorial/atcoder",
+    "name": "AtCoder",
+    "description": "此页面作为 AtCoder 相关题目存放区域。"
+  },
+  {
+    "path": "tutorial/codeforces",
+    "name": "Codeforces",
+    "description": "此页用于存放 Codeforces 题目内容。"
+  },
+  {
+    "path": "tutorial/codeforces/1004_div1",
+    "name": "Codeforces Round 1004 Div.1"
+  },
+  {
+    "path": "tutorial/codeforces/1034_div3",
+    "name": "Codeforces Round 1034 (Div.3)"
+  },
+  {
+    "path": "tutorial/codeforces/edu_181",
+    "name": "Educational Codeforces Round 181 (Rated for Div. 2)"
+  },
+  {
+    "path": "tutorial/legacy",
+    "name": "Legacy",
+    "description": "此处是一些旧博客的旧文章。"
+  },
+  {
+    "path": "tutorial/matiji",
+    "name": "码蹄集",
+    "description": "此页面为码蹄集周赛题解。"
+  },
+  {
+    "path": "tutorial/matiji/mtr14",
+    "name": "码蹄周赛第14场（提高组）",
+    "description": "码蹄周赛第十四场（提高组）题解。"
+  },
+  {
+    "path": "tutorial/matiji/mtr15",
+    "name": "码蹄周赛第15场（入门组）",
+    "description": "码蹄周赛第十五场（入门组）题解。"
+  },
+  {
+    "path": "tutorial/matiji/mtr18",
+    "name": "码蹄周赛第18场（提高组）",
+    "description": "码蹄周赛第十八场（提高组）题解。"
+  },
+  {
+    "path": "tutorial/matiji/mtr30",
+    "name": "码蹄周赛第30场（提高组）"
+  },
+  {
+    "path": "tutorial/virtual_participation",
+    "name": "XCPC",
+    "description": "此页存放 ICPC/CCPC 来源题目。"
+  },
+  {
+    "path": "tutorial/virtual_participation/the_2024_icpc_kunming_invitational_contest",
+    "name": "2024 昆明邀请赛",
+    "description": "此页面为 2024 昆明邀请赛题目题解。"
+  }
+]

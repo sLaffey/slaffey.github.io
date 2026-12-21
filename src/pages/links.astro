@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../lib/site';
+---
+
+<BaseLayout title="友情链接" description="友情链接。">
+  <h1 class="page-title">友情链接</h1>
+  <p class="page-desc">欢迎交换友链。</p>
+
+  <ul class="link-list">
+    {
+      LINKS.map((link) => (
+        <li class="link-card">
+          <a href={link.url} target="_blank" rel="noopener">
+            {link.name}
+          </a>
+          <p>{link.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

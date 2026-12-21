@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostView from '../components/PostView.astro';
+import SectionView from '../components/SectionView.astro';
+import {
+  getAllPosts,
+  buildTree,
+  flattenTree,
+  postSlug,
+  postDir,
+  type Post,
+  type DirNode,
+} from '../lib/posts';
+
+interface Props {
+  post: Post | null;
+  section: DirNode | null;
+}
+
+/** 文章与目录索引共用一个 catch-all 路由：路径完全由内容目录结构决定。 */
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const dirs = flattenTree(buildTree(posts));
+  const paths: { params: { slug: string }; props: Props }[] = [];
+  const handled = new Set<string>();
+
+  for (const post of posts) {
+    const slug = postSlug(post);
+    handled.add(slug);
+    paths.push({ params: { slug }, props: { post, section: dirs.get(postDir(post)) ?? null } });
+  }
+
+  for (const [path, node] of dirs) {
+    if (handled.has(path)) continue;
+    paths.push({ params: { slug: path }, props: { post: null, section: node } });
+  }
+
+  return paths;
+}
+
+const { post, section } = Astro.props;
+const title = post ? post.data.title : (section?.name ?? '');
+const description = post ? post.data.description : section?.description;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type={post ? 'article' : 'website'}
+  publishedTime={post?.data.date}
+  wide={post !== null}
+>
+  {post ? <PostView post={post} section={section} /> : section && <SectionView section={section} />}
+</BaseLayout>

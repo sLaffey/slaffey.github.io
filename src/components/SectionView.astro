@@ -1,0 +1,40 @@
+---
+import { type DirNode, buildCrumbs } from '../lib/posts';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PostList from './PostList.astro';
+
+interface Props {
+  section: DirNode;
+}
+
+const { section } = Astro.props;
+const crumbs = buildCrumbs(section.path);
+---
+
+<Breadcrumbs items={crumbs} />
+
+<h1 class="page-title">{section.name}</h1>
+{section.description && <p class="page-desc">{section.description}</p>}
+
+{
+  section.children.length > 0 && (
+    <div class="subdir-grid">
+      {section.children.map((child) => (
+        <a class="subdir-card" href={child.url}>
+          <p class="subdir-card-title">
+            <span>{child.name}</span>
+            <span class="section-card-count">{child.count} 篇</span>
+          </p>
+          {child.description && <p class="subdir-card-desc">{child.description}</p>}
+        </a>
+      ))}
+    </div>
+  )
+}
+
+{section.posts.length > 0 && <PostList posts={section.posts} showDescription />}
+{
+  section.posts.length === 0 && section.children.length === 0 && (
+    <p class="page-desc">这里还没有文章。</p>
+  )
+}

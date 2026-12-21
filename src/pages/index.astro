@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../lib/site';
+import { getAllPosts, buildTree } from '../lib/posts';
+
+const posts = await getAllPosts();
+const tree = buildTree(posts);
+const recent = posts.slice(0, 8);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <img class="hero-avatar" src="/avatar.jpg" alt={SITE.author} width="92" height="92" />
+    <div>
+      <h1>{SITE.title}</h1>
+      <p class="hero-tagline">{SITE.tagline}</p>
+      <p class="hero-intro">{SITE.intro.join('')}</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-heading">栏目</h2>
+    <div class="section-cards">
+      {
+        tree.map((node) => (
+          <a class="section-card" href={node.url}>
+            <p class="section-card-title">
+              <span>{node.name}</span>
+              <span class="section-card-count">{node.count} 篇</span>
+            </p>
+            {node.description && <p class="section-card-desc">{node.description}</p>}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-heading">
+      <span>近期文章</span>
+      <a href="/archive/">全部 {posts.length} 篇 →</a>
+    </h2>
+    <PostList posts={recent} showCategory showDescription />
+  </section>
+</BaseLayout>

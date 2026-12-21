@@ -1,0 +1,16 @@
+---
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2024–{year} {SITE.author} · 内容以 MIT License 开源</p>
+    <p class="footer-links">
+      <a href="/rss.xml">RSS</a>
+      <a href={SITE.repo} target="_blank" rel="noopener">GitHub</a>
+      <a href="/links/">友链</a>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,110 @@
+---
+import { render } from 'astro:content';
+import {
+  type Post,
+  type DirNode,
+  postUrl,
+  postDir,
+  isIndexPost,
+  buildCrumbs,
+  formatDate,
+  readingMinutes,
+  categoryName,
+  tagName,
+} from '../lib/posts';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PostList from './PostList.astro';
+import Toc from './Toc.astro';
+import Giscus from './Giscus.astro';
+
+interface Props {
+  post: Post;
+  section: DirNode | null;
+}
+
+const { post, section } = Astro.props;
+const { Content, headings } = await render(post);
+
+const dir = postDir(post);
+const crumbs = buildCrumbs(dir, post.data.title);
+
+// 同一目录下的其他文章：目录页作为索引时列在正文下方，同时提供上下篇导航
+const siblings = section ? section.posts.filter((p) => p.id !== post.id) : [];
+const index = section ? section.posts.findIndex((p) => p.id === post.id) : -1;
+const newer = section && index > 0 ? section.posts[index - 1] : undefined;
+const older =
+  section && index >= 0 && index < section.posts.length - 1 ? section.posts[index + 1] : undefined;
+---
+
+<div class="post-layout">
+  <article class="post">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="post-header">
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.updated && <span>更新于 {formatDate(post.data.updated)}</span>}
+        <a href={'/' + post.data.category + '/'}>{categoryName(post.data.category)}</a>
+        {
+          post.data.tags.map((tag) => (
+            <a href={'/tags/' + tag + '/'}>#{tagName(tag)}</a>
+          ))
+        }
+        <span>约 {readingMinutes(post)} 分钟</span>
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      isIndexPost(post) && siblings.length > 0 && (
+        <section class="post-section-list">
+          <h2>本栏目文章</h2>
+          <PostList posts={siblings} />
+        </section>
+      )
+    }
+
+    {
+      (older || newer) && (
+        <nav class="sibling-nav" aria-label="上下篇">
+          {older ? <a href={postUrl(older)}>← {older.data.title}</a> : <span />}
+          {newer ? <a href={postUrl(newer)}>{newer.data.title} →</a> : <span />}
+        </nav>
+      )
+    }
+
+    <Giscus />
+  </article>
+
+  <aside class="post-side">
+    <Toc headings={headings} />
+  </aside>
+</div>
+
+<script>
+  // 给代码块加复制按钮
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    if (pre.querySelector('.copy-btn')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-btn';
+    button.textContent = '复制';
+    button.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = '已复制';
+      } catch {
+        button.textContent = '复制失败';
+      }
+      setTimeout(() => {
+        button.textContent = '复制';
+      }, 1500);
+    });
+    pre.appendChild(button);
+  });
+</script>

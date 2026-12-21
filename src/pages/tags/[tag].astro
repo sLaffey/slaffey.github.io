@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getAllPosts, tagName, type Post } from '../../lib/posts';
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const map = new Map<string, Post[]>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const list = map.get(tag);
+      if (list) list.push(post);
+      else map.set(tag, [post]);
+    }
+  }
+  return [...map.entries()].map(([tag, list]) => ({ params: { tag }, props: { tag, posts: list } }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={'标签：' + tagName(tag)} description={'标签「' + tagName(tag) + '」下的文章。'}>
+  <h1 class="page-title">#{tagName(tag)}</h1>
+  <p class="page-desc">
+    共 {posts.length} 篇文章。<a href="/tags/">查看全部标签</a>
+  </p>
+  <PostList posts={posts} showCategory showDescription />
+</BaseLayout>

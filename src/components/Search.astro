@@ -1,0 +1,265 @@
+---
+/** 站内搜索：构建期生成 JSON 索引，浏览器端做子串匹配，对中文友好。 */
+---
+
+<div
+  class="search-modal"
+  id="search-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="站内搜索"
+>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="搜索文章标题与正文…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="搜索关键词"
+      />
+      <button type="button" class="search-esc" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results" role="listbox"></div>
+    <p class="search-hint" id="search-hint">输入关键词开始搜索，↑↓ 选择，Enter 打开</p>
+  </div>
+</div>
+
+<script>
+  interface Item {
+    url: string;
+    title: string;
+    category: string;
+    date: string;
+    text: string;
+  }
+
+  const DEFAULT_HINT = '输入关键词开始搜索，↑↓ 选择，Enter 打开';
+
+  const modal = document.getElementById('search-modal');
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const results = document.getElementById('search-results');
+  const hint = document.getElementById('search-hint');
+  const openButton = document.getElementById('search-open');
+
+  let items: Item[] | null = null;
+  let loading: Promise<void> | null = null;
+  let current: Item[] = [];
+  let active = 0;
+
+  const escapeHtml = (value: string): string =>
+    value.replace(/[&<>"']/g, (ch) => {
+      const map: Record<string, string> = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      };
+      return map[ch] ?? ch;
+    });
+
+  /** 高亮命中的关键词：先在原文上定位，再逐段转义，避免破坏 HTML 实体。 */
+  const highlight = (text: string, terms: string[]): string => {
+    const lower = text.toLowerCase();
+    const marks: [number, number][] = [];
+    for (const term of terms) {
+      let from = 0;
+      let at = lower.indexOf(term, from);
+      while (at !== -1) {
+        marks.push([at, at + term.length]);
+        from = at + term.length;
+        at = lower.indexOf(term, from);
+      }
+    }
+    if (marks.length === 0) return escapeHtml(text);
+    marks.sort((a, b) => a[0] - b[0]);
+    let out = '';
+    let pos = 0;
+    for (const [start, end] of marks) {
+      if (start < pos) continue;
+      out += escapeHtml(text.slice(pos, start)) + '<mark>' + escapeHtml(text.slice(start, end)) + '</mark>';
+      pos = end;
+    }
+    return out + escapeHtml(text.slice(pos));
+  };
+
+  const snippet = (item: Item, terms: string[]): string => {
+    const lower = item.text.toLowerCase();
+    let at = -1;
+    for (const term of terms) {
+      const i = lower.indexOf(term);
+      if (i !== -1 && (at === -1 || i < at)) at = i;
+    }
+    if (at === -1) return escapeHtml(item.text.slice(0, 90));
+    const start = Math.max(0, at - 36);
+    const end = Math.min(item.text.length, at + 64);
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < item.text.length ? '…' : '';
+    return prefix + highlight(item.text.slice(start, end), terms) + suffix;
+  };
+
+  const search = (query: string): Item[] => {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.length === 0 || !items) return [];
+    const scored: { item: Item; score: number }[] = [];
+    for (const item of items) {
+      const title = item.title.toLowerCase();
+      const text = item.text.toLowerCase();
+      let score = 0;
+      let matched = true;
+      for (const term of terms) {
+        const inTitle = title.indexOf(term) !== -1;
+        const inText = text.indexOf(term) !== -1;
+        if (!inTitle && !inText) {
+          matched = false;
+          break;
+        }
+        if (inTitle) score += 10;
+        if (inText) score += 1;
+      }
+      if (matched) scored.push({ item, score });
+    }
+    scored.sort((a, b) => b.score - a.score || (a.item.date < b.item.date ? 1 : -1));
+    return scored.slice(0, 20).map((entry) => entry.item);
+  };
+
+  const render = (list: Item[], terms: string[]): void => {
+    current = list;
+    active = 0;
+    if (!results) return;
+    if (list.length === 0) {
+      results.innerHTML = '';
+      if (hint) hint.textContent = '没有找到匹配的文章';
+      return;
+    }
+    results.innerHTML = list
+      .map(
+        (item, i) =>
+          '<a class="search-result' +
+          (i === 0 ? ' active' : '') +
+          '" href="' +
+          item.url +
+          '" role="option">' +
+          '<p class="search-result-title">' +
+          highlight(item.title, terms) +
+          '</p>' +
+          '<p class="search-result-meta">' +
+          escapeHtml(item.category) +
+          ' · ' +
+          escapeHtml(item.date) +
+          '</p>' +
+          '<p class="search-result-snippet">' +
+          snippet(item, terms) +
+          '</p>' +
+          '</a>',
+      )
+      .join('');
+    if (hint) hint.textContent = list.length + ' 条结果，↑↓ 选择，Enter 打开';
+  };
+
+  const setActive = (index: number): void => {
+    const nodes = results?.querySelectorAll<HTMLAnchorElement>('.search-result');
+    if (!nodes || nodes.length === 0) return;
+    active = (index + nodes.length) % nodes.length;
+    nodes.forEach((node, i) => node.classList.toggle('active', i === active));
+    nodes[active]?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const load = (): Promise<void> => {
+    if (!loading) {
+      loading = fetch('/search-index.json')
+        .then((res) => res.json())
+        .then((data: Item[]) => {
+          items = data;
+        })
+        .catch(() => {
+          items = [];
+        });
+    }
+    return loading;
+  };
+
+  const run = (): void => {
+    if (!input) return;
+    const query = input.value.trim();
+    if (!query) {
+      current = [];
+      if (results) results.innerHTML = '';
+      if (hint) hint.textContent = DEFAULT_HINT;
+      return;
+    }
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    render(search(query), terms);
+  };
+
+  const openModal = (): void => {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input?.focus();
+    if (!items) void load().then(run);
+  };
+
+  const closeModal = (): void => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  openButton?.addEventListener('click', openModal);
+  document.querySelectorAll('[data-search-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  input?.addEventListener('input', () => {
+    if (!items) {
+      if (hint) hint.textContent = '正在加载索引…';
+      void load().then(run);
+      return;
+    }
+    run();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (modal?.hidden) openModal();
+      else closeModal();
+      return;
+    }
+    if (modal?.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActive(active + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive(active - 1);
+    } else if (event.key === 'Enter' && current.length > 0) {
+      const nodes = results?.querySelectorAll<HTMLAnchorElement>('.search-result');
+      const link = nodes?.[active];
+      if (link) {
+        event.preventDefault();
+        window.location.href = link.href;
+      }
+    }
+  });
+</script>
