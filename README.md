@@ -27,7 +27,6 @@ scripts/
   migrate.mjs        # 一次性迁移脚本（docsify → Astro）
   check-links.mjs    # 构建产物自检
 public/              # 静态资源（头像、图片、CNAME、favicon）
-docs/                # 旧版 docsify 站点，已不再参与构建
 ```
 
 ## 写新文章
@@ -71,4 +70,5 @@ description: "一句话摘要"  # 可选，缺省时首页与搜索不显示摘�
 
 文章由 `docs/`（旧版 docsify 站点）经 `npm run migrate` 迁移而来：
 标题取自正文首个 H1，日期取自 git 首次提交，分类与标签取自目录层级。
-旧目录 `docs/` 保留在仓库中作为备份，不再参与构建。
+旧目录 `docs/` 已从仓库删除，需要时可以从 git 历史恢复（例如 `git checkout ec1aa6c -- docs`），
+迁移脚本也要在恢复 `docs/` 之后才能重新运行。
