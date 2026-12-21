@@ -24,7 +24,6 @@ src/
   pages/             # 首页、归档、标签、友链、RSS、搜索索引
   styles/global.css  # 全站样式（CSS 变量控制深浅色主题）
 scripts/
-  migrate.mjs        # 一次性迁移脚本（docsify → Astro）
   check-links.mjs    # 构建产物自检
 public/              # 静态资源（头像、图片、CNAME、favicon）
 ```
@@ -46,12 +45,11 @@ description: "一句话摘要"  # 可选，缺省时首页与搜索不显示摘�
 ```
 
 导航完全由目录结构自动生成：新增目录或文章后，栏目页、面包屑、上下篇都会自动更新，
-不需要再手工维护侧边栏。目录的显示名来自 `src/data/sections.json`，
 没有记录时回退为目录名。
 
 ## 图片
 
-文章里的外链图片已全部下载到 `public/images/`，Markdown 中用 `/images/xxx` 引用。
+图片放在 `public/images/`，Markdown 中用 `/images/xxx` 引用。
 新增外链图片后运行 `npm run images` 即可下载并改写（加 `--check` 只报告不改动）。
 脚本会校验图片能否完整解码，失败时保留原链接并在报告里列出。
 
@@ -64,11 +62,5 @@ description: "一句话摘要"  # 可选，缺省时首页与搜索不显示摘�
 ## 评论
 
 评论区使用 giscus，配置集中在 `src/lib/site.ts` 的 `SITE.giscus`。
-默认按 `pathname` 关联讨论；若要接回旧站按标题建立的讨论，把 `mapping` 改成 `'title'`。
+默认按 `pathname` 关联讨论。
 
-## 内容来源
-
-文章由 `docs/`（旧版 docsify 站点）经 `npm run migrate` 迁移而来：
-标题取自正文首个 H1，日期取自 git 首次提交，分类与标签取自目录层级。
-旧目录 `docs/` 已从仓库删除，需要时可以从 git 历史恢复（例如 `git checkout ec1aa6c -- docs`），
-迁移脚本也要在恢复 `docs/` 之后才能重新运行。
