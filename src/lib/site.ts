@@ -1,11 +1,11 @@
 /** 站点级常量：标题、导航、评论配置都集中在这里。 */
 export const SITE = {
   title: "Laffey's Blog",
-  description: 'Laffey 的博客：算法学习笔记、题解与游记。',
+  description: 'Laffey 的博客',
   url: 'https://laffey.top',
   author: 'Laffey',
-  tagline: 'Algorithms and Programming',
-  intro: ['Laffey 的博客。', '在这里你可以找到算法学习笔记、题解、乱搞的文章。'],
+  tagline: 'Low-Bit Computing and Algorithms.',
+  intro: ['主要关注 LLM 量化、算法以及计算机基础知识，也会有个人随笔。'],
   repo: 'https://github.com/sLaffey/slaffey.github.io',
   nav: [
     { label: '首页', href: '/' },
@@ -30,11 +30,11 @@ export const LINKS: { name: string; url: string; description: string }[] = [
   {
     name: 'TTsdzb',
     url: 'https://blog.closure.cc/',
-    description: '技术分享为主的博客，同时也有 Evil ARG 全解析。',
+    description: '一些笔记和个人分享。',
   },
   {
     name: 'Star',
     url: 'https://invalidnamee.github.io/',
-    description: '中国石油大学 ACMer，目前主要更新内容为训练赛题解。',
+    description: '中国石油大学 ACMer。',
   },
 ];
