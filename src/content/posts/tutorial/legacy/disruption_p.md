@@ -1,10 +1,11 @@
 ---
-title: "[USACO18OPEN] Disruption P"
-date: 2024-10-16
+title: "「USACO18OPEN」Disruption P"
+date: 2022-10-14
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "我们思考一下在建出树后，每条附加边对答案的贡献。可以发现，每条附加边只会更新这条边的两个端点在树上的路径上的边的答案。因此我们可以维护树上边的答案，初始值均为无穷大。"
+tags: ["tree", "data-structure"]
+description: "分析每条附加边对树上路径最小替代边的贡献，分别给出树链剖分在线做法与按边权排序的并查集离线做法。"
+archived: true
 ---
 ## Solution
 

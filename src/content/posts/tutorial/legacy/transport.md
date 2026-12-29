@@ -3,8 +3,9 @@ title: "「NOIP 2013」货车运输"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "AcWing题目链接"
+tags: ["graph", "tree"]
+description: "求最大生成树转化为树上两点路径最小边权查询，使用倍增 LCA 求解。"
+archived: true
 ---
 [洛谷题目链接](https://www.luogu.com.cn/problem/P1967)
 

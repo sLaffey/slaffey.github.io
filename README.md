@@ -36,9 +36,11 @@ public/              # 静态资源（头像、图片、CNAME、favicon）
 ---
 title: "文章标题"
 date: 2026-03-29
-category: tutorial        # tutorial | notes | diaries | ctf
-tags: ["codeforces"]      # 可选，通常是第二层目录名
+category: notes           # notes | tutorial | essays
+tags: ["dp", "math"]      # 可选，主题或知识领域标签
 description: "一句话摘要"  # 可选，缺省时首页与搜索不显示摘要
+draft: false              # 可选，true 时构建跳过
+archived: false           # 可选，true 时不在首页近期文章与 RSS 展示，并标记已归档
 ---
 
 正文，支持 KaTeX 公式（`$...` 与 `$$...$$`）与代码高亮。

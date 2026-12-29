@@ -1,10 +1,11 @@
 ---
-title: "「DP」背包问题"
+title: "背包问题总结"
 date: 2024-10-16
 updated: 2025-06-08
 category: notes
-tags: ["legacy"]
-description: "笔者的 DP 实在是太菜了，所以利用国庆来复习下各种背包问题。题目参考 AcWing。"
+tags: ["dp"]
+description: "系统整理 01 背包、完全背包、多重背包（二进制与单调队列优化）、多维费用、混合、分组、有依赖背包及方案数求解。"
+archived: true
 ---
 ## 前言
 

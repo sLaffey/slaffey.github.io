@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { SITE } from '../lib/site';
-import { getAllPosts, buildTree } from '../lib/posts';
+import { getAllPosts, getActivePosts, buildTree } from '../lib/posts';
 
 const posts = await getAllPosts();
 const tree = buildTree(posts);
-const recent = posts.slice(0, 8);
+const recent = getActivePosts(posts).slice(0, 8);
 ---
 
 <BaseLayout>

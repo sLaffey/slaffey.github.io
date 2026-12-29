@@ -3,8 +3,9 @@ title: "「AcWing 2022 CSP-J 模拟赛」砝码称重"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "题意可以转换成对于每个，求一个集合，令，且每个数都可以用中的数字的和表示，每个数字只用一次。输出的最小值。"
+tags: ["math", "greedy"]
+description: "通过二进制拆分构造砝码集合，证明表示 1 到 x 全部整数所需最少砝码数不超过 floor(log2 x) + 1。"
+archived: true
 ---
 ## 问题转换
 

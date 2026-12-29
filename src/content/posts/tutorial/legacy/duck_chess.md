@@ -1,10 +1,11 @@
 ---
 title: "「THUPC 2019」鸭棋"
-date: 2024-10-16
+date: 2022-09-24
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "2022.9.23 晚十时许，Laffey 突发奇想，要写一个模拟（屎山）。于是他找到了鸭棋。"
+tags: ["simulation"]
+description: "THUPC 2019 鸭棋大模拟题解与完整 C++ 实现代码。"
+archived: true
 ---
 2022.9.23 晚十时许，Laffey 突发奇想，要写一个模拟（屎山）。于是他找到了[鸭棋](https://www.luogu.com.cn/problem/P5380)。
 

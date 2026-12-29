@@ -3,14 +3,15 @@ title: "「NOI 2015」软件包管理器"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "复习数据结构，从树剖开始罢。"
+tags: ["tree", "data-structure"]
+description: "树链剖分配合线段树区间赋值模板题，分别维护根到节点路径安装与子树整体卸载。"
+archived: true
 ---
 复习数据结构，从树剖开始罢。
 
 因为 Hashnode 不允许标题全大写，就加了个后缀。
 
-### Solution
+## Solution
 
 一道板子题，不过有几个需要注意的点。
 
@@ -19,7 +20,7 @@ description: "复习数据结构，从树剖开始罢。"
 3. 答案可以由修改前和修改后的根节点的值相减取绝对值得到。
 4. 编号最好改为从 $1$ 开始。
 
-### Code
+## Code
 
 ```cpp
 #include <cstdio>

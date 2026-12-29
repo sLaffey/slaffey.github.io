@@ -3,8 +3,9 @@ title: "「KDOI-02」一个弹的投"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "看到都没人交题解，我就来一发吧。"
+tags: ["data-structure", "greedy"]
+description: "将导弹轨迹相交转化为三维偏序 / 逆序对计数，结合树状数组与贪心选择反制目标。"
+archived: true
 ---
 ## 前言
 

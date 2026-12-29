@@ -3,8 +3,9 @@ title: "「牛客竞赛」赛前集训营 2022 第三场"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "这次成绩 70 + 60 + 10 + 15 = 155，排名 29/368。按照 NOIP 算的话正好够到去年省一线。还是有点悬啊。"
+tags: ["dp", "graph", "tree"]
+description: "牛客 2022 赛前集训营第三场总结与题解，包含一般图最小匹配、重定向、斯坦纳树与直径四题。"
+archived: true
 ---
 ## 前言
 

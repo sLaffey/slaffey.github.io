@@ -1,12 +1,13 @@
 ---
-title: "Code Blocks 使用指南"
+title: "Code::Blocks 使用指南"
 date: 2024-10-16
 updated: 2025-06-08
 category: notes
-tags: ["legacy"]
-description: "Code Blocks 算是比较进阶的 IDE 了，它跨平台（Windows，Mac，Linux），拥有比 Dev-C++ 更好的界面与代码补全功能。综合来看，Code Blocks 是一个完全可以代替 Dev-C++…"
+tags: ["tools"]
+description: "Code::Blocks 在 Windows 与 Ubuntu 下的安装步骤、字体与编译器配置以及基础调试方法指南。"
+archived: true
 ---
-Code Blocks 算是比较进阶的 IDE 了，它跨平台（Windows，Mac，Linux），拥有比 Dev-C++ 更好的界面与代码补全功能。综合来看，Code Blocks 是一个完全可以代替 Dev-C++ 而又不丧失其方便、易学、好用特性的 IDE。并且在 Win7 这类平台上（点名批评清北学堂、学校机房一&四的电脑），VS Code 并不总是很好地工作，在这时，Code Blocks 就成了我们的首选。<s>当然，唯一的缺点是不支持中文</s>
+Code Blocks 算是比较进阶的 IDE 了，它跨平台（Windows，Mac，Linux），拥有比 Dev-C++ 更好的界面与代码补全功能。综合来看，Code Blocks 是一个完全可以代替 Dev-C++ 而又不丧失其方便、易学、好用特性的 IDE。并且在 Win7 这类平台上（点名批评清北学堂、学校机房一&四的电脑），VS Code 并不总是很好地工作，在这时，Code Blocks 就成了我们的首选。~~当然，唯一的缺点是不支持中文~~
 
 下面我们主要以 Windows 7，Code Blocks 20.04 为例，讲解它如何使用。
 
@@ -22,7 +23,7 @@ Code Blocks 算是比较进阶的 IDE 了，它跨平台（Windows，Mac，Linux
 
 ### Ubuntu
 
-在 Ubuntu 下<s>只要你使用的是新版本</s> Code Blocks 应当在 `universe` 源中。可通过如下命令安装。
+在 Ubuntu 下~~只要你使用的是新版本~~ Code Blocks 应当在 `universe` 源中。可通过如下命令安装。
 
 ```shell
 sudo apt install codeblocks
@@ -54,7 +55,7 @@ sudo apt install codeblocks
 
 ## 如何进行调试
 
-Code Blocks 不知怎么调试的问题困扰了我很久，也成为我之前一段时间无法完全放弃 Dev-C++ 的重要原因。后来经过一番 BFS <s>（Baidu First Search）</s> 终于解决掉了。这里给出调试的做法。
+Code Blocks 不知怎么调试的问题困扰了我很久，也成为我之前一段时间无法完全放弃 Dev-C++ 的重要原因。后来经过一番 BFS ~~（Baidu First Search）~~ 终于解决掉了。这里给出调试的做法。
 
 要想调试就必须有项目文件，单文件编辑下 Code Blocks 是无法调试的。因此我们依次点击 `File -> New -> Project... -> Empty Project`，然后单击 `Go`，进入项目创建界面。
 
@@ -82,4 +83,4 @@ Code Blocks 不知怎么调试的问题困扰了我很久，也成为我之前�
 
 ## 结语
 
-现在你应当已经具备利用 Code Blocks 进行 OI 类代码编写的能力了。IDE 作为工具，自然顺手是最好的。Code Blocks 是笔者的推荐，但并非强制使用，你也可以根据自己的情况选择适合自己的 IDE。 <s>（建议 Vim + GCC</s>
+现在你应当已经具备利用 Code Blocks 进行 OI 类代码编写的能力了。IDE 作为工具，自然顺手是最好的。Code Blocks 是笔者的推荐，但并非强制使用，你也可以根据自己的情况选择适合自己的 IDE。 ~~（建议 Vim + GCC~~

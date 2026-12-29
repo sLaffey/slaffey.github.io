@@ -1,10 +1,11 @@
 ---
 title: "「AcWing 2022 CSP-J 模拟赛」Yih 的线段树"
-date: 2024-10-16
-updated: 2025-06-08
+date: 2022-08-14
+updated: 2022-08-15
 category: tutorial
-tags: ["legacy"]
-description: "update on 8.15：感谢 @longhao 指出文章中存在大量的 Yuzu 数写成 Fuzu 数的问题（好丢脸），另外完善了关于的处理，并去掉了代码中不必要的 long long。"
+tags: ["math"]
+description: "通过归纳推导线段树区间分裂后的叶节点计数规律，给出非二进制视角的公式解法。"
+archived: true
 ---
 [AcWing?](https://www.acwing.com/solution/content/132477/)
 

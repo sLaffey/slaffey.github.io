@@ -3,8 +3,9 @@ title: "「POJ 1738」连通图"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "男人八题第一题就这么难的吗（"
+tags: ["dp", "math"]
+description: "求 n 个带标号顶点构成无向连通图的方案数，使用计数 DP 配合高精度运算求解。"
+archived: true
 ---
 男人八题第一题就这么难的吗（
 

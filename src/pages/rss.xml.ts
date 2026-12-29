@@ -1,10 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE } from '../lib/site';
-import { getAllPosts, postUrl } from '../lib/posts';
+import { getAllPosts, getActivePosts, postUrl } from '../lib/posts';
 
 export async function GET(context: APIContext) {
-  const posts = await getAllPosts();
+  const posts = getActivePosts(await getAllPosts());
   return rss({
     title: SITE.title,
     description: SITE.description,

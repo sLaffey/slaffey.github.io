@@ -3,12 +3,13 @@ title: "fread 优化快读"
 date: 2024-10-16
 updated: 2025-06-08
 category: notes
-tags: ["legacy"]
-description: "一般来讲，对于输入量特别大的题目，普通快读就足够了，但是实际上还有更快的输入方式——fread。"
+tags: ["tools"]
+description: "提供基于 fread 缓冲区的 C++ 函数对象快读模板，并附实测环境与不同输入方式的性能对比。"
+archived: true
 ---
 一般来讲，对于输入量特别大的题目，普通快读就足够了，但是实际上还有更快的输入方式——`fread`。
 
-### 代码模板
+## 代码模板
 
 模板采用了函数对象的形式封装快读。
 
@@ -71,7 +72,7 @@ int main()
 
 看起来 $10^6$ 的缓存数组很大，但实际上占用内存仅有 `1MiB` 左右，完全可以放心使用。
 
-### 测试环境
+## 测试环境
 
 | Key | Value |
 | --- | --- |
@@ -81,7 +82,7 @@ int main()
 | Compiler | g++-11.2.0-posix-x86_64-linux-gnu |
 | Args | `g++ <input> -o <output> -Wall -Wextra -std=c++20 -m64 (-O2)` |
 
-### 测试结果
+## 测试结果
 
 | O2 | fread | qread | scanf | cin | cin (optimized) |
 | --- | --- | --- | --- | --- | --- |
@@ -95,13 +96,13 @@ int main()
 - `cin (optimized)` 使用 `ios_base::sync_with_stdio(false)` 与 `cin.tie(0), cout.tie(0)` 进行优化。
 - 输入数据为 $1 \sim 10^8$ 的递增序列。
 
-### 结果分析
+## 结果分析
 
 不难看到，在未吸氧的情况下，普通快读较快且较稳定，但在吸氧以后，全员被 `fread` 暴打。
 
 另外，优化后的 `cin` 效率也很吸引人，和 `scanf` 不相上下，甚至比前者快。
 
-### 附录
+## 附录
 
 附 1：测试使用快读代码。
 

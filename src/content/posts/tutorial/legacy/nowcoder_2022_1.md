@@ -3,8 +3,9 @@ title: "「牛客竞赛」赛前集训营 2022 第一场"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "报名了，也打了，写篇题解罢。"
+tags: ["search", "math", "string"]
+description: "牛客 2022 赛前集训营第一场总结与题解，包含光、爬、字符串与奇怪的函数四题。"
+archived: true
 ---
 ## 前言
 

@@ -20,6 +20,7 @@ const { posts, showCategory = false, showDescription = false } = Astro.props;
         <p class="post-item-meta">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           {showCategory && <span>{categoryName(post.data.category)}</span>}
+          {post.data.archived && <span class="badge-archived">归档</span>}
         </p>
         {showDescription && post.data.description && (
           <p class="post-item-desc">{post.data.description}</p>

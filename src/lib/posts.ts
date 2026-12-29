@@ -57,11 +57,15 @@ export function isIndexPost(post: Post): boolean {
 }
 
 export async function getAllPosts(): Promise<Post[]> {
-  const posts = await getCollection('posts');
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.sort(
     (a, b) =>
       b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id),
   );
+}
+
+export function getActivePosts(posts: Post[]): Post[] {
+  return posts.filter((p) => !p.data.archived);
 }
 
 /** 由文章集合推导目录树，导航不再需要手工维护。 */
@@ -99,7 +103,7 @@ export function buildTree(posts: Post[]): DirNode[] {
   };
 
   const roots = [...nodes.values()].filter((n) => !n.path.includes('/'));
-  const order = ['tutorial', 'notes', 'diaries', 'ctf'];
+  const order = ['notes', 'tutorial', 'essays'];
   roots.sort((a, b) => {
     const ia = order.indexOf(a.path);
     const ib = order.indexOf(b.path);
@@ -107,7 +111,11 @@ export function buildTree(posts: Post[]): DirNode[] {
   });
   roots.forEach(countNode);
   for (const node of nodes.values()) {
-    node.children.sort((a, b) => a.path.localeCompare(b.path));
+    node.children.sort((a, b) => {
+      const aLegacy = a.path.endsWith('/legacy') ? 1 : 0;
+      const bLegacy = b.path.endsWith('/legacy') ? 1 : 0;
+      return aLegacy - bLegacy || a.path.localeCompare(b.path);
+    });
   }
   return roots;
 }

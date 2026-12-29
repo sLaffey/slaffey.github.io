@@ -3,16 +3,17 @@ title: "「AcWing #364」网络"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "明显是一道边双的题，考虑先缩点，容易发现在同一个边双内加边不会对答案造成影响。"
+tags: ["graph", "tree", "data-structure"]
+description: "边双连通分量缩点建树后，结合 LCA 与并查集路径压缩动态统计剩余桥边数量。"
+archived: true
 ---
-### Solution
+## Solution
 
 明显是一道边双的题，考虑先缩点，容易发现在同一个边双内加边不会对答案造成影响。
 
 在不同边双间加边，会把这两个边双之间的路径全部变成非桥边。因此我们求出边双并缩点，由于得到的图一定是一个树，直接向上查询 LCA 即可，可以用并查集优化此过程。
 
-### Code
+## Code
 ```cpp
 #include <cstdio>
 #include <cstring>

@@ -52,8 +52,15 @@ const older =
           ))
         }
         <span>约 {readingMinutes(post)} 分钟</span>
+        {post.data.archived && <span class="badge-archived">已归档</span>}
       </p>
     </header>
+
+    {
+      post.data.archived && (
+        <p class="archive-notice">本文已归档，内容可能较旧或尚未完全整理，仅供参考。</p>
+      )
+    }
 
     <div class="prose">
       <Content />

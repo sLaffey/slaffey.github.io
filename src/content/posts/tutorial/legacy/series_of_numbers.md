@@ -3,8 +3,9 @@ title: "「NOIP 2021」数列"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "马上 CSP-S 了，来感受下 t2 的难度。"
+tags: ["dp", "math"]
+description: "按二进制位从低到高进行四维计数 DP，记录进位与已产生的 1 的个数求解权值和。"
+archived: true
 ---
 ## 前言
 

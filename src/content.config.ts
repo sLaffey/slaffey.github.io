@@ -13,9 +13,11 @@ const posts = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    category: z.enum(['tutorial', 'notes', 'diaries', 'ctf']),
+    category: z.enum(['notes', 'tutorial', 'essays']),
     tags: z.array(z.string()).default([]),
     description: z.string().optional(),
+    draft: z.boolean().default(false),
+    archived: z.boolean().default(false),
   }),
 });
 

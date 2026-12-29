@@ -3,8 +3,9 @@ title: "KMP 算法"
 date: 2024-10-16
 updated: 2025-06-08
 category: notes
-tags: ["legacy"]
-description: "由于 Hashnode 要求标题不能全部大写（如果强行上传会被改成小写），而且它不识别中文，导致一些算法名称、竞赛名称等会被改成小写，看起来很不舒服。所以我以后可能会采取后加英文题目的解决方式。"
+tags: ["string"]
+description: "讲解 KMP 字符串匹配算法的核心流程、next 数组候选项引理的证明以及匹配实现。"
+archived: true
 ---
 ## 题外话
 

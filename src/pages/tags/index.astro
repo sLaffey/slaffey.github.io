@@ -10,9 +10,9 @@ for (const post of posts) {
 const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<BaseLayout title="标签" description="按题目来源与系列分类的文章标签。">
+<BaseLayout title="标签" description="按算法主题与知识领域分类的文章标签。">
   <h1 class="page-title">标签</h1>
-  <p class="page-desc">按题目来源与系列分类。</p>
+  <p class="page-desc">按算法主题与知识领域分类。</p>
 
   <div class="tag-cloud">
     {

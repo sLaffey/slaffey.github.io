@@ -25,6 +25,7 @@ for (const post of posts) {
             <li>
               <span class="archive-date">{formatMonthDay(post.data.date)}</span>
               <a href={postUrl(post)}>{post.data.title}</a>
+              {post.data.archived && <span class="badge-archived">归档</span>}
             </li>
           ))}
         </ul>

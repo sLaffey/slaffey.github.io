@@ -3,8 +3,9 @@ title: "「NOIP 2015」推销员"
 date: 2024-10-16
 updated: 2025-06-08
 category: tutorial
-tags: ["legacy"]
-description: "从小到大考虑答案，记当前走的最远距离为。可以发现每个住户贡献为。我们贪心地每次选出一个权值最大的来统计答案，就得到了的暴力。"
+tags: ["greedy", "data-structure"]
+description: "分析最远距离分界前后住户贡献的相对序不变性质，利用双堆维护贪心决策。"
+archived: true
 ---
 ## Solution
 
